@@ -1,0 +1,40 @@
+probType: acopf89
+
+batchSize:  200 # training batch size
+lr:  1e-3 # neural network learning rate
+#lr:  1e-5 # neural network learning rate
+#hiddenSize:  200 #hidden layer size for neural network
+hiddenSize:  300 #hidden layer size for neural network
+softWeight:  50             # total weight given to constraint violations in loss, use 100 if useCompl=False
+softWeightEqFrac:  0.5 # fraction of weight given to equality constraints (vs. inequality constraints) in loss
+useCompl:  True # whether to use completion
+useTrainCorr:  True # whether to use correction during training
+useTestCorr:  True # whether to use correction during testing
+corrMode:  'partial'    # employ DC3 correction (partial) or naive correction (full), use 'full' if useCompl=False
+corrTrainSteps:  3 # number of correction steps during training
+corrTestMaxSteps:  3 # max number of correction steps during testing
+corrEps:  1e-3 # correction procedure tolerance
+corrLr:  1e-3          # learning rate for correction procedure, use 1e-5 if useCompl=False
+corrMomentum:  0.5 # momentum for correction procedure
+
+saveAllStats: True # whether to save all stats, or just those from latest epoch
+resultsSaveFreq: 100 # how frequently (in terms of number of epochs) to save stats to file
+
+gpu_id: 0
+
+warm_up_epoch: 0
+total_epoch:  500 # number of neural network epochs
+outer_epoch: 20
+inner_epoch: 25
+inner_epoch_delta: 0
+
+init_rho: 0.01 # learning rate for ineq dual multipliers
+init_s: 0.05 # learning rate for eq dual multipliers
+
+lambda: 1.0 # init value for ineq dual multipliers
+mu: 1.0 # init value for eq dual multipliers
+
+gamma: 0.01
+
+n_ineq: 646
+#n_ineq: 3748 # no line capacity constraints
