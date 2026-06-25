@@ -1,5 +1,5 @@
-# FPL-OPF / ACOPF Learning Repository
-The official code for our paper "Unsupervised Learning for AC Optimal Power Flow with Fast Physics-Aware Layer".
+# [ACM e-Energy 2026] Unsupervised Learning for AC Optimal Power Flow with Fast Physics-Aware Layer
+The official code for our paper "Unsupervised Learning for AC Optimal Power Flow with Fast Physics-Aware Layer". [DOI](https://doi.org/10.1145/3744255.3811718)
 
 This repository implements learning-based methods for AC Optimal Power Flow, including three categories of code:
 
@@ -10,7 +10,7 @@ This repository implements learning-based methods for AC Optimal Power Flow, inc
 
 
 
-## 1. Environment
+## Environment
 
 Recommended to use the provided requirements.txt:
 
@@ -30,7 +30,7 @@ Core dependencies:
 - matplotlib
 - pypower
 
-## 2. Data Preparation
+## Data Preparation
 - The power grid case files (.m files) are located in the folder `datasets/power_cases/`.
 - You need to run `datasets/generate_guaranteed_acopf_samples.m` in Matlab (Need License) or Octave (Open Source) to obtain the raw training data.
 - Then you need to run `datasets/make_dataset.py` to build the training data.
@@ -40,18 +40,18 @@ Core dependencies:
   - `datasets/acopf300_dataset.dat`
 
 
-## 3. Execute Methods
+## Execute Methods
 
 
-### 3.1 Primal Dual method
+### Primal Dual method
   ```bash
   python baseline_primal_dual.py --power_grid 118
   ```
-### 3.2 DC3 method
+### DC3 method
   ```bash
   python baseline_DC3.py --power_grid 118 --complete_mode DC3
   ```
-### 3.3 FPL-OPF / DeepLDE
+### FPL-OPF / DeepLDE
 - DeepLDE method
   ```bash
   python baseline_fpl_opf.py --power_grid 118 --complete_mode DeepLDE_$max_iters$
@@ -92,7 +92,7 @@ python baseline_fpl_opf.py --power_grid 89 --complete_mode PQ_MS_8_8
 python baseline_fpl_opf.py --power_grid 118 --complete_mode PQ_MS_8_4
 ```
 
-## 4. Configuration Files
+## Configuration Files
 
 Each case uses a YAML config file, e.g.:
 
@@ -115,7 +115,7 @@ Common config options:
 - `mu`
 - `n_ineq`
 
-## 5. Output Results
+## Output Results
 
 Main training scripts output to:
 
@@ -146,13 +146,29 @@ Typical output files:
 
 
 
-### 6. Large-Scale Case Experiments
+### Large-Scale Case Experiments
 Large-scale case experiments, e.g., PGLib 500-bus, can be conducted only by FPL-OPF (K-decoupling) method. Other methods will raise Out Of Memory issues.
 
 You can run the following bash to run the large-scale case experiments:
   ```bash
   python baseline_fpl_opf.py --power_grid 500 --complete_mode PQ_MS_10_8
   ```
+# Citation
+
+```
+@inproceedings{fplopf,
+author = {Zhang, Jiebao and Yan, Haoyu and Sheng, Zhichao and Yu, Hongwen and Ye, Shuang and Wang, Haoyu and Shi, Ye},
+title = {Unsupervised Learning for AC Optimal Power Flow with Fast Physics-Aware Layer},
+year = {2026},
+url = {https://doi.org/10.1145/3744255.3811718},
+doi = {10.1145/3744255.3811718},
+booktitle = {Proceedings of the 17th ACM International Conference on Future and Sustainable Energy Systems},
+pages = {504–520},
+numpages = {17},
+series = {E-Energy '26}
+}
+```
+
 
 
 
